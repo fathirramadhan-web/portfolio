@@ -44,10 +44,12 @@ const View = {
   /* ---------- Ransom-note lettering ---------- */
   ransomize(el) {
     const text = el.dataset.ransom || el.textContent;
+    el.setAttribute("aria-label", text);
     el.textContent = "";
     [...text].forEach((c, i) => {
       const span = document.createElement("span");
       span.className = "ch display";
+      span.setAttribute("aria-hidden", "true");
       span.textContent = c;
       const h = this.hash(text + i);
       const rot = (h % 17) - 8;                 // -8..8 degrees
@@ -111,18 +113,32 @@ const View = {
   renderFeatured(list) {
     if (this.els.featGrid.childElementCount) return;
     list.forEach((f, i) => {
-      const a = document.createElement("a");
-      a.className = "card feat";
-      a.href = f.url; a.target = "_blank"; a.rel = "noopener";
-      a.style.setProperty("--tilt", ((this.hash(f.title) % 5) - 2) * 0.8 + "deg");
-      a.style.setProperty("--d", i * 70 + "ms");
-      a.innerHTML = `
+      const card = document.createElement("article");
+      card.className = f.url ? "card feat" : "card feat no-link";
+      card.style.setProperty("--tilt", ((this.hash(f.title) % 5) - 2) * 0.8 + "deg");
+      card.style.setProperty("--d", i * 70 + "ms");
+      const badge = f.live
+        ? `LIVE NOW${f.date ? " · " + f.date : ""}`
+        : (f.date || "HIGHLIGHT");
+      const repoBtn = f.repoUrl
+        ? `<a class="repo-pill" href="${f.repoUrl}" target="_blank" rel="noopener" aria-label="View ${f.title} source on GitHub">GitHub ↗</a>`
+        : "";
+      const actionEl = f.url
+        ? `<a class="go card-primary" href="${f.url}" target="_blank" rel="noopener">${f.cta}</a>`
+        : `<span class="go static">${f.cta || "Private Repo"}</span>`;
+      card.innerHTML = `
         ${this.cardThumb(f.img)}
         <span class="lang" style="--lc:${f.color}">${f.tag}</span>
         <h3>${f.live ? '<span class="live-dot"></span>' : ""}${this.splitTitle(f.title)}</h3>
         <p>${f.desc}</p>
-        <div class="meta"><span>${f.live ? "LIVE NOW" : "HIGHLIGHT"}</span><span class="go">${f.cta}</span></div>`;
-      this.els.featGrid.appendChild(a);
+        <div class="meta">
+          <span class="meta-label">${badge}</span>
+          <span class="meta-actions">
+            ${repoBtn}
+            ${actionEl}
+          </span>
+        </div>`;
+      this.els.featGrid.appendChild(card);
     });
   },
 
@@ -202,14 +218,16 @@ const View = {
 
   /* ---------- Ambient: clock, parallax, animated cursor ---------- */
   startClock() {
-    setInterval(() => {
+    const update = () => {
       this.els.clock.textContent =
         new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " · INA";
-    }, 1000);
+    };
+    update();
+    setInterval(update, 1000);
   },
 
   startParallax() {
-    if (this.reducedMotion) return;
+    if (this.reducedMotion || !matchMedia("(pointer:fine)").matches) return;
     const stripes = document.getElementById("bg-stripes");
     const halftone = document.getElementById("bg-halftone");
     const arts = [...document.querySelectorAll(".menu-art")];

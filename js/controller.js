@@ -127,11 +127,19 @@ const Controller = {
   bindMenu() {
     View.els.menuItems.forEach((item, i) => {
       item.addEventListener("mouseenter", () => this.select(i));
+      item.addEventListener("focus", () => this.select(i));
       item.addEventListener("click", () => this.goTo(item.dataset.target));
     });
 
-    document.querySelectorAll("[data-back]").forEach(b =>
-      b.addEventListener("click", () => this.goTo("home")));
+    document.querySelectorAll("[data-back]").forEach(b => {
+      b.addEventListener("click", () => this.goTo("home"));
+      b.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          this.goTo("home");
+        }
+      });
+    });
 
     // Clicking the name always takes you home
     document.getElementById("big-name").addEventListener("click", () => {

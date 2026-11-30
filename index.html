@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>FATHIR HIDAYAH RAMADHAN · PORTFOLIO</title>
-<meta name="description" content="Portfolio of Fathir Hidayah Ramadhan — AI Engineer, Autonomous Agent Developer, and Full-Stack Developer.">
+<meta name="description" content="Portfolio of Fathir Hidayah Ramadhan — AI Engineer, LLM & Autonomous Agent Developer, and Full-Stack Developer.">
 <meta name="author" content="Fathir Hidayah Ramadhan">
 <meta property="og:title" content="FATHIR HIDAYAH RAMADHAN · PORTFOLIO">
-<meta property="og:description" content="AI Engineer & Full-Stack Developer specializing in Autonomous Agents, Machine Learning Pipelines, and Modern Web Architectures.">
+<meta property="og:description" content="AI Engineer & Full-Stack Developer specializing in LLM Engineering, RAG Systems, Autonomous Agents, Machine Learning Pipelines, and Modern Web Architectures.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/me.jpg">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=6">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=8">
+<link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body data-screen="home">
 
@@ -68,13 +68,13 @@
 
     <!-- HOME -->
     <section class="screen active" id="screen-home" aria-label="Main menu">
-      <div id="intro-eyebrow">AI Engineer & Full-Stack Developer</div>
+      <div id="intro-eyebrow">AI Engineer · LLM &amp; Full-Stack Developer</div>
       <h1 id="big-name">
         <span class="ransom" data-ransom="FATHIR"></span>
         <span class="ransom" data-ransom="RAMADHAN"></span>
       </h1>
       <p id="tagline">
-        Informatics Engineering graduate from Telkom University Purwokerto (GPA 3.72/4.00). Hands-on experience building AI-powered applications, machine learning pipelines in Python, and scalable full-stack web solutions.
+        Informatics Engineering graduate from Telkom University Purwokerto (GPA 3.72/4.00) building production-grade AI applications, RAG &amp; autonomous agent systems, classical ML pipelines in Python, and full-stack web platforms.
       </p>
       <nav id="menu" aria-label="Sections">
         <button class="menu-item sel" data-target="projects">
@@ -97,8 +97,10 @@
 
     <!-- PROJECTS -->
     <section class="screen sub" id="screen-projects" aria-label="Projects">
-      <div class="screen-head"><span class="ransom" data-ransom="PROJECTS"></span></div>
-      <button class="back-hint" data-back>← BACK</button>
+      <div class="screen-bar">
+        <div class="screen-head"><span class="ransom" data-ransom="PROJECTS"></span></div>
+        <button class="back-hint" data-back>← BACK</button>
+      </div>
       <div class="grid-label"><span class="bar"></span>Featured</div>
       <div id="feat-grid" class="grid"></div>
       <div class="grid-label"><span class="bar"></span>All repositories</div>
@@ -108,30 +110,52 @@
 
     <!-- SKILLS -->
     <section class="screen sub" id="screen-skills" aria-label="Skills">
-      <div class="screen-head"><span class="ransom" data-ransom="SKILLS"></span></div>
-      <button class="back-hint" data-back>← BACK</button>
+      <div class="screen-bar">
+        <div class="screen-head"><span class="ransom" data-ransom="SKILLS"></span></div>
+        <button class="back-hint" data-back>← BACK</button>
+      </div>
       <div id="skills-body"></div>
     </section>
 
     <!-- ABOUT -->
     <section class="screen sub align-right" id="screen-about" aria-label="About">
-      <div class="screen-head"><span class="ransom" data-ransom="ABOUT"></span></div>
-      <button class="back-hint" data-back>← BACK</button>
+      <div class="screen-bar">
+        <div class="screen-head"><span class="ransom" data-ransom="ABOUT"></span></div>
+        <button class="back-hint" data-back>← BACK</button>
+      </div>
       <div class="paper">
         <!-- Profile photo: assets/me.jpg -->
         <figure class="about-photo">
           <img src="assets/me.jpg" alt="Fathir Hidayah Ramadhan" onerror="this.parentElement.remove()">
           <figcaption>Fathir · Telkom University Purwokerto</figcaption>
         </figure>
-        <p class="quote">I build <em>autonomous AI agents</em> and turn complex ML workflows into <em>production-grade applications</em> that solve real problems.</p>
+        <p class="quote">I build <em>production-grade AI applications</em> and <em>autonomous agent systems</em> engineered with fallback strategies, strict validation, and verification.</p>
         <br>
-        <p>I am an Informatics Engineering graduate <span class="stamp">GPA 3.72 / 4.00</span> from Telkom University Purwokerto, specializing in AI-powered application development, autonomous agent systems, and modern web architectures.</p>
+        <p>I am an Informatics Engineering graduate <span class="stamp">2022 – 2026 · GPA 3.72 / 4.00</span> from Telkom University Purwokerto, specializing in <strong>LLM Engineering, Autonomous Agents, RAG Systems, Applied Machine Learning, and Full-Stack Development</strong>.</p>
         <br>
-        <p>I design and build autonomous agents that operate independently — from a Coursera automation agent that navigates course modules and solves graded quizzes via LLM reasoning, to an autonomous GitHub engineer agent that triages, debugs, and resolves real-world issues across multi-language codebases with automated test execution.</p>
+        <p>I design end-to-end AI, full-stack, and offline-first applications — from <strong>Clipperin</strong> (FastAPI AI video clipping), <strong>Latview</strong> (AI career platform), <strong>browser-qa-agent</strong> (Playwright + LLM QA automation), and <strong>SubLive</strong> (in-browser Whisper PWA), to native Rust/Flutter tools like <strong>Unscroll</strong>, <strong>Pdfin</strong>, <strong>VERA</strong>, <strong>MIRA</strong>, and <strong>DEWI</strong>.</p>
         <br>
-        <p>In classical machine learning, I design end-to-end pipelines covering feature engineering, class imbalance handling (SMOTE/ADASYN), model tuning (XGBoost, Random Forest, Scikit-learn), and explainability using SHAP. On the web stack, I build with Next.js, React, TypeScript, Laravel, and PostgreSQL/MySQL.</p>
-        <br>
-        <p>Previously, I contributed to asset workflow digitization at Diskominfo Kabupaten Cirebon and performed quality assurance testing at Telkomsel. I am focused on roles in <strong>AI Engineering, Autonomous Agent Development, and Full-Stack Development</strong>.</p>
+        <p>In classical ML, I build end-to-end pipelines covering EDA, feature engineering, imbalance handling, model tuning (Scikit-learn, XGBoost, Isolation Forest, Optuna), and Streamlit/FastAPI deployment. On the web and mobile stack, I ship with Next.js, React, TypeScript, FastAPI, Laravel, Flutter, Rust, and PostgreSQL/MySQL/SQLite.</p>
+
+        <div class="about-exp">
+          <div class="about-subhead">Experience</div>
+          <div class="exp-item">
+            <div class="exp-top">
+              <strong>Web Developer Intern</strong>
+              <span class="exp-date">Jan 2026 – Feb 2026</span>
+            </div>
+            <div class="exp-org">Dinas Komunikasi dan Informatika Kabupaten Cirebon</div>
+            <p>Developed <strong>SIMASET</strong> (Laravel 10, MySQL, PHPSpreadsheet) to digitize office asset borrowing, multi-role approval workflows, Excel import/export, and reporting dashboards.</p>
+          </div>
+          <div class="exp-item">
+            <div class="exp-top">
+              <strong>Quality Assurance Intern</strong>
+              <span class="exp-date">Jul 2025 – Sep 2025</span>
+            </div>
+            <div class="exp-org">PT Telekomunikasi Selular (Telkomsel)</div>
+            <p>Performed manual testing on internal digital products, executing requirement-based test cases, documenting bugs and usability findings within the Strategic Delivery (FUT) workstream.</p>
+          </div>
+        </div>
       </div>
       <a class="cv-btn" href="assets/cv/CV_Fathir_Hidayah_Ramadhan.pdf" download="CV_Fathir_Hidayah_Ramadhan.pdf">
         <span>⬇ Download my CV (PDF)</span>
@@ -140,18 +164,22 @@
 
     <!-- CERTIFICATES -->
     <section class="screen sub" id="screen-certificates" aria-label="Certificates">
-      <div class="screen-head"><span class="ransom" data-ransom="CERTIFICATES"></span></div>
-      <button class="back-hint" data-back>← BACK</button>
-      <div class="grid-label"><span class="bar"></span>Credentials & Certifications</div>
+      <div class="screen-bar">
+        <div class="screen-head"><span class="ransom" data-ransom="CERTIFICATES"></span></div>
+        <button class="back-hint" data-back>← BACK</button>
+      </div>
+      <div class="grid-label"><span class="bar"></span>Credentials &amp; Certifications</div>
       <div id="cert-grid" class="grid"></div>
     </section>
 
     <!-- CONTACT -->
     <section class="screen sub align-right" id="screen-contact" aria-label="Contact">
-      <div class="screen-head"><span class="ransom" data-ransom="CONTACT"></span></div>
-      <button class="back-hint" data-back>← BACK</button>
-      <div class="paper" style="max-width:620px">
-        <p>I am open to <strong>AI Engineer, Autonomous Agent Development, and Full-Stack Developer</strong> opportunities. Feel free to reach out directly via email or message below:</p>
+      <div class="screen-bar">
+        <div class="screen-head"><span class="ransom" data-ransom="CONTACT"></span></div>
+        <button class="back-hint" data-back>← BACK</button>
+      </div>
+      <div class="paper contact-intro">
+        <p>I am seeking roles in <strong>AI Engineering, LLM Engineering, Autonomous Agent Development, and Full-Stack Development</strong>. Reach out directly via email or send a message below:</p>
       </div>
       <div class="contact-list">
         <a class="contact-chip" href="mailto:fathirhidayahramadhan@gmail.com"><span>Email ✉</span></a>
@@ -162,7 +190,7 @@
 
       <!-- Message form — relayed to your inbox via formsubmit.co.
            NOTE: the first-ever submission emails you a one-time activation link. -->
-      <form id="contact-form" class="paper" style="max-width:620px" novalidate>
+      <form id="contact-form" class="paper contact-form-box" novalidate>
         <div class="form-head">Send me a message</div>
         <label class="field">
           <span>Name</span>
@@ -197,8 +225,8 @@
 </div>
 
 <!-- MVC: model = data, view = DOM, controller = events -->
-<script src="js/model.js?v=6" defer></script>
-<script src="js/view.js?v=6" defer></script>
-<script src="js/controller.js?v=6" defer></script>
+<script src="js/model.js?v=8" defer></script>
+<script src="js/view.js?v=8" defer></script>
+<script src="js/controller.js?v=8" defer></script>
 </body>
 </html>
