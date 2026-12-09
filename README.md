@@ -29,7 +29,7 @@ Enable GitHub Pages: Settings → Pages → Deploy from branch → main → / ro
 ## Screens
 
 - **HOME** — Name, tagline, navigation menu
-- **PROJECTS** — 10 featured projects + live GitHub repo feed
+- **PROJECTS** — 12 featured projects + live GitHub repo feed
 - **SKILLS** — Skill bars (AI/ML, Web, Tools, Soft Skills)
 - **ABOUT** — Bio, photo, CV download
 - **CERTIFICATES** — Dicoding credentials with verification links

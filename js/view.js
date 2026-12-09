@@ -117,9 +117,7 @@ const View = {
       card.className = f.url ? "card feat" : "card feat no-link";
       card.style.setProperty("--tilt", ((this.hash(f.title) % 5) - 2) * 0.8 + "deg");
       card.style.setProperty("--d", i * 70 + "ms");
-      const badge = f.live
-        ? `LIVE NOW${f.date ? " · " + f.date : ""}`
-        : (f.date || "HIGHLIGHT");
+      const badge = f.live ? "LIVE NOW" : "FEATURED";
       const repoBtn = f.repoUrl
         ? `<a class="repo-pill" href="${f.repoUrl}" target="_blank" rel="noopener" aria-label="View ${f.title} source on GitHub">GitHub ↗</a>`
         : "";
@@ -127,7 +125,7 @@ const View = {
         ? `<a class="go card-primary" href="${f.url}" target="_blank" rel="noopener">${f.cta}</a>`
         : `<span class="go static">${f.cta || "Private Repo"}</span>`;
       card.innerHTML = `
-        ${this.cardThumb(f.img)}
+        ${f.img ? this.cardThumb(f.img) : ""}
         <span class="lang" style="--lc:${f.color}">${f.tag}</span>
         <h3>${f.live ? '<span class="live-dot"></span>' : ""}${this.splitTitle(f.title)}</h3>
         <p>${f.desc}</p>
@@ -153,9 +151,9 @@ const View = {
       a.style.setProperty("--d", i * 70 + "ms");
       a.style.setProperty("--lc", model.langColors[r.language] || "#e60012");
       const pretty = r.name.replace(/[-_]/g, " ").replace(/\b\w/g, c => c.toUpperCase());
-      const img = model.projectImages[r.name] || `assets/projects/${r.name}.png`;
+      const img = model.projectImages[r.name];
       a.innerHTML = `
-        ${this.cardThumb(img)}
+        ${img ? this.cardThumb(img) : ""}
         <span class="lang">${r.language || "Repo"}</span>
         <h3>${this.splitTitle(pretty)}</h3>
         <p>${r.description || "No description yet, but the code speaks for itself."}</p>
