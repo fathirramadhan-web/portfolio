@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Case Study | Fathir Hidayah Ramadhan</title>
+  <meta name="description" content="Detailed engineering case study by Fathir Hidayah Ramadhan — architecture, responsibilities, challenges, and interface screenshots.">
+  <meta name="author" content="Fathir Hidayah Ramadhan">
+  <meta property="og:site_name" content="Fathir Hidayah Ramadhan">
+  <meta property="og:title" content="Case Study | Fathir Hidayah Ramadhan">
+  <meta property="og:description" content="Detailed engineering case study by Fathir Hidayah Ramadhan — architecture, responsibilities, challenges, and interface screenshots.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Case Study | Fathir Hidayah Ramadhan">
+  <meta name="twitter:description" content="Detailed engineering case study by Fathir Hidayah Ramadhan — architecture, responsibilities, challenges, and interface screenshots.">
+  <meta name="twitter:image" content="assets/og-image.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/case-study.css?v=14">
+  <link rel="stylesheet" href="css/portfolio-layout.css?v=3">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var dark = saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    .cs-fact-grid dd a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: opacity 0.18s ease;
+    }
+    .cs-fact-grid dd a:hover {
+      opacity: 0.78;
+    }
+    .cs-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 2.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border-70);
+      background: color-mix(in srgb, var(--card) 72%, transparent);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--fg);
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+    .cs-action-btn:hover {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+      transform: translateY(-1px);
+    }
+    .cs-action-btn:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+    .cs-action-btn svg {
+      width: 0.95rem;
+      height: 0.95rem;
+    }
+    .cs-fallback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+    .cs-fallback-actions .cs-action-btn {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-root">
+    <a class="cs-back" href="index.html#work" aria-label="Back to all projects" title="Back to all projects">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5"/>
+        <path d="m12 19-7-7 7-7"/>
+      </svg>
+    </a>
+    <button type="button" class="cs-theme-btn" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2"/>
+        <path d="M12 20v2"/>
+        <path d="m4.93 4.93 1.41 1.41"/>
+        <path d="m17.66 17.66 1.41 1.41"/>
+        <path d="M2 12h2"/>
+        <path d="M20 12h2"/>
+        <path d="m6.34 17.66-1.41 1.41"/>
+        <path d="m19.07 4.93-1.41 1.41"/>
+      </svg>
+    </button>
+
+    <main class="cs-main">
+      <div class="cs-container">
+        <article id="cs-article">
+          <header class="cs-hero cs-reveal" id="cs-hero">
+            <p class="cs-eyebrow" id="cs-eyebrow">Case Study</p>
+            <h1 class="cs-title" id="cs-title">Loading case study…</h1>
+            <p class="cs-lede" id="cs-lede">Fetching project details.</p>
+          </header>
+
+          <div class="cs-cover" id="cs-cover" hidden>
+            <img id="cs-cover-img" alt="" decoding="async">
+          </div>
+
+          <div class="cs-facts" id="cs-facts">
+            <p class="cs-facts-label">(Project details)</p>
+            <dl class="cs-fact-grid" id="cs-facts-grid">
+              <div>
+                <dt>Role</dt>
+                <dd id="cs-fact-role">—</dd>
+              </div>
+              <div>
+                <dt>Stack</dt>
+                <dd id="cs-fact-stack">—</dd>
+              </div>
+              <div>
+                <dt>Link</dt>
+                <dd class="is-muted" id="cs-fact-link">—</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="cs-sections" id="cs-sections"></div>
+
+          <div id="cs-actions" hidden></div>
+
+          <footer class="cs-next" id="cs-next"></footer>
+        </article>
+      </div>
+    </main>
+
+    <footer class="cs-footer">
+      <div class="cs-footer-inner">
+        <p>© 2026 Fathir Hidayah Ramadhan</p>
+        <nav class="cs-footer-links" aria-label="Footer">
+          <a href="https://github.com/fathirramadhan-web" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/fathirhidayahramadhan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:fathirhidayahramadhan@gmail.com">Email</a>
+          <a href="assets/cv/CV_Fathir%20Hidayah%20Ramadhan.pdf" download="CV_Fathir_Hidayah_Ramadhan.pdf">CV</a>
+          <a href="index.html">Back to Home</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/projects-data.js?v=18" defer></script>
+  <script src="js/case-study.js?v=14" defer></script>
+  <script src="js/main.js?v=12" defer></script>
+</body>
+</html>

@@ -1,232 +1,800 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>FATHIR HIDAYAH RAMADHAN · PORTFOLIO</title>
-<meta name="description" content="Portfolio of Fathir Hidayah Ramadhan — Software Engineer (Rust FFI, Flutter, Full-Stack), AI Engineer, and QA Automation Engineer.">
-<meta name="author" content="Fathir Hidayah Ramadhan">
-<meta property="og:title" content="FATHIR HIDAYAH RAMADHAN · PORTFOLIO">
-<meta property="og:description" content="Informatics Engineering graduate working across AI Engineering, Software Engineering (Next.js, FastAPI, Rust FFI, Flutter), and QA Automation (Appium 2, Playwright, pytest).">
-<meta property="og:type" content="website">
-<meta property="og:image" content="assets/me.jpg">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=10">
-<link rel="stylesheet" href="css/style.css?v=10">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Fathir Hidayah Ramadhan | Software Engineer</title>
+  <meta name="description" content="Fathir Hidayah Ramadhan is a Software Engineer from Indonesia building AI platforms, offline-first Rust FFI & Flutter apps, desktop tools, and QA automation.">
+  <meta name="author" content="Fathir Hidayah Ramadhan">
+  <meta property="og:site_name" content="Fathir Hidayah Ramadhan">
+  <meta property="og:title" content="Fathir Hidayah Ramadhan | Software Engineer">
+  <meta property="og:description" content="Fathir Hidayah Ramadhan is a Software Engineer from Indonesia building AI platforms, offline-first Rust FFI & Flutter apps, desktop tools, and QA automation.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/og-image.jpg">
+  <meta property="og:image:alt" content="Fathir Hidayah Ramadhan — Software Engineer">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fathir Hidayah Ramadhan | Software Engineer">
+  <meta name="twitter:description" content="Fathir Hidayah Ramadhan is a Software Engineer from Indonesia building AI platforms, offline-first Rust FFI & Flutter apps, desktop tools, and QA automation.">
+  <meta name="twitter:image" content="assets/og-image.jpg">
+  <meta name="twitter:image:alt" content="Fathir Hidayah Ramadhan — Software Engineer">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=18">
+  <link rel="stylesheet" href="css/portfolio-layout.css?v=3">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var dark = saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    .icon-sun { display: none; }
+    html.dark .icon-sun { display: block; }
+    html.dark .icon-moon { display: none; }
+
+    dialog.avatar-dialog {
+      padding: 0;
+      border: 1px solid var(--border-70);
+      border-radius: 1.5rem;
+      background: var(--card);
+      color: var(--fg);
+      max-width: min(92vw, 30rem);
+      max-height: 92vh;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+    }
+    dialog.avatar-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.65);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+    .avatar-dialog-inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .avatar-dialog img {
+      width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      background: var(--muted);
+    }
+    .avatar-dialog-close {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      z-index: 2;
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+  </style>
 </head>
-<body data-screen="home">
+<body>
+  <div class="page-wrap" id="top">
+    <button type="button" class="icon-btn glass" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2"/>
+        <path d="M12 20v2"/>
+        <path d="m4.93 4.93 1.41 1.41"/>
+        <path d="m17.66 17.66 1.41 1.41"/>
+        <path d="M2 12h2"/>
+        <path d="M20 12h2"/>
+        <path d="m6.34 17.66-1.41 1.41"/>
+        <path d="m19.07 4.93-1.41 1.41"/>
+      </svg>
+    </button>
 
-<!-- Background art layers -->
-<div id="bg" aria-hidden="true">
-  <div class="bg-layer" id="bg-stripes"></div>
-  <svg class="bg-star" style="left:6%;top:8%;width:26vmax;height:26vmax" viewBox="0 0 100 100">
-    <polygon points="50,0 60,35 98,35 68,57 78,94 50,72 22,94 32,57 2,35 40,35" fill="#000"/>
-  </svg>
-  <svg class="bg-star s2" style="right:4%;bottom:6%;width:34vmax;height:34vmax" viewBox="0 0 100 100">
-    <polygon points="50,0 60,35 98,35 68,57 78,94 50,72 22,94 32,57 2,35 40,35" fill="#fff"/>
-  </svg>
-  <!-- Per-screen menu artwork: assets/menus/<screen>.jpg
-       Each falls back to the CSS stripes if its file is missing -->
-  <img class="menu-art" id="art-home" src="assets/menus/home.jpg" alt=""
-       onload="document.body.classList.add('has-art-home')" onerror="this.remove()">
-  <img class="menu-art" id="art-projects" src="assets/menus/projects.jpg" alt=""
-       onload="document.body.classList.add('has-art-projects')" onerror="this.remove()">
-  <img class="menu-art" id="art-skills" src="assets/menus/skills.jpg" alt=""
-       onload="document.body.classList.add('has-art-skills')" onerror="this.remove()">
-  <img class="menu-art" id="art-about" src="assets/menus/about.jpg" alt=""
-       onload="document.body.classList.add('has-art-about')" onerror="this.remove()">
-  <img class="menu-art" id="art-contact" src="assets/menus/contact.jpg" alt=""
-       onload="document.body.classList.add('has-art-contact')" onerror="this.remove()">
-  <img class="menu-art" id="art-certificates" src="assets/menus/certificates.jpg" alt=""
-       onload="document.body.classList.add('has-art-certificates')" onerror="this.remove()">
-  <div class="bg-layer" id="bg-halftone"></div>
-  <div class="bg-layer" id="bg-vignette"></div>
-</div>
-<div id="slash" aria-hidden="true"></div>
+    <main>
+      <!-- Hero -->
+      <section class="hero reveal" aria-label="Introduction">
+        <div class="hero-grid">
+          <button type="button" class="avatar-btn" data-open-avatar aria-label="View full profile picture">
+            <img src="assets/avatar.jpg" alt="Fathir Hidayah Ramadhan" width="480" height="480">
+          </button>
 
-<!-- Hero art: drop your file at assets/hero.png (transparent PNG looks best) -->
-<img id="hero-art" src="assets/hero.png" alt="" onerror="this.remove()">
+          <h1>Fathir Hidayah Ramadhan</h1>
 
-<!-- Screen transition wipe -->
-<div id="wipe" aria-hidden="true">
-  <div class="pane p3"></div>
-  <div class="pane p2"></div>
-  <div class="pane p1"></div>
-  <div class="flash"></div>
-</div>
+          <div class="hero-contact">
+            <ul class="hero-socials" aria-label="Social links and contact">
+              <li>
+                <a class="icon-btn glass" href="mailto:fathirhidayahramadhan@gmail.com" aria-label="Email Fathir" title="Email">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2"/>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a class="icon-btn glass" href="https://github.com/fathirramadhan-web" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1-.02-1.96-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.17a10.9 10.9 0 0 1 5.74 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.23 2.75.12 3.04.73.8 1.17 1.82 1.17 3.08 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.77-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a class="icon-btn glass" href="https://www.linkedin.com/in/fathirhidayahramadhan/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/>
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a class="icon-btn glass" href="assets/cv/CV_Fathir%20Hidayah%20Ramadhan.pdf" download="CV_Fathir_Hidayah_Ramadhan.pdf" aria-label="Download CV" title="Download CV">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" x2="12" y1="15" y2="3"/>
+                  </svg>
+                </a>
+              </li>
+            </ul>
 
-<!-- Custom animated cursor + select sound -->
-<div id="cursor" aria-hidden="true"></div>
-<audio id="sfx-select" src="assets/sfx/select.mp3" preload="auto"></audio>
+            <div class="hero-note">
+              <svg class="hand-arrow" viewBox="0 0 112 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M108 27C89 31 75 54 58 57C37 61 35 37 46 37C60 36 59 54 43 65C19 80 10 48 10 7M3 17L10 6L18 17"/>
+              </svg>
+              <p class="hero-note-text"><span>I'm currently open to work.</span><span>Reach out to me here!</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<div id="shell">
-  <div id="hud-top">
-    <div class="hud-tag">Portfolio // Fathir Hidayah Ramadhan</div>
-    <div class="hud-tag alt">AI · Software Engineering · QA Automation</div>
-  </div>
+      <!-- Bio -->
+      <div class="bio reveal">
+        <p>
+          I'm a <strong>Software Engineer</strong> from <strong>Indonesia</strong>
+          <svg class="flag" viewBox="0 0 32 24" aria-label="Indonesia" role="img">
+            <clipPath id="flag-clip"><rect width="32" height="24" rx="3"/></clipPath>
+            <g clip-path="url(#flag-clip)">
+              <rect width="32" height="12" fill="#CE1126"/>
+              <rect y="12" width="32" height="12" fill="#FFFFFF"/>
+              <rect width="32" height="24" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+            </g>
+          </svg>
+        </p>
+        <p>
+          I recently graduated from <strong>Telkom University Purwokerto</strong> with a degree in Informatics Engineering (GPA 3.72/4.00).
+          I've built <strong>20+ projects</strong>, from mobile apps to web platforms, developer tools, and machine learning projects.
+        </p>
+        <p>
+          I want to grow as a <strong>Software Engineer</strong>, especially in <strong>AI engineering and QA automation</strong>.
+          I love figuring out how an app works, from the screen I tap to the service behind it, and finding ways to make it simpler to use and easier to trust.
+        </p>
+        <p>
+          When I'm not coding, I'm usually exploring a new app or reading up on something that caught my curiosity. Lately, that's been how machine learning models make decisions.
+        </p>
+        <p>
+          I'm open to new roles and collaborations. If you have a project in mind or just want to talk software, say hi on
+          <a class="hl-link" href="https://www.linkedin.com/in/fathirhidayahramadhan/" target="_blank" rel="noopener noreferrer" data-highlight="off">LinkedIn</a>
+          or send me an <a class="hl-link" href="mailto:fathirhidayahramadhan@gmail.com" data-highlight="off">email</a>.
+        </p>
+      </div>
 
-  <div id="stage">
+      <!-- Selected Work -->
+      <section class="section reveal" id="work" aria-labelledby="work-title">
+        <h2 class="sec-title" id="work-title">Selected projects</h2>
 
-    <!-- HOME -->
-    <section class="screen active" id="screen-home" aria-label="Main menu">
-      <div id="intro-eyebrow">Software Engineer · AI Engineer · QA Automation</div>
-      <h1 id="big-name">
-        <span class="ransom" data-ransom="FATHIR"></span>
-        <span class="ransom" data-ransom="RAMADHAN"></span>
-      </h1>
-      <p id="tagline">
-        Informatics Engineering graduate from Telkom University Purwokerto (GPA 3.72/4.00) shipping Next.js/FastAPI AI platforms, offline-first Rust FFI + Flutter apps, hybrid RAG &amp; MCP workflows, and Rust-powered Appium 2 test automation.
-      </p>
-      <nav id="menu" aria-label="Sections">
-        <button class="menu-item sel" data-target="projects">
-          <span class="ransom" data-ransom="PROJECTS"></span><span class="cursor-mark">◀</span>
-        </button>
-        <button class="menu-item" data-target="skills">
-          <span class="ransom" data-ransom="SKILLS"></span><span class="cursor-mark">◀</span>
-        </button>
-        <button class="menu-item" data-target="about">
-          <span class="ransom" data-ransom="ABOUT"></span><span class="cursor-mark">◀</span>
-        </button>
-        <button class="menu-item" data-target="certificates">
-          <span class="ransom" data-ransom="CERTIFICATES"></span><span class="cursor-mark">◀</span>
-        </button>
-        <button class="menu-item" data-target="contact">
-          <span class="ransom" data-ransom="CONTACT"></span><span class="cursor-mark">◀</span>
-        </button>
+        <div class="filter-bar glass" role="group" aria-label="Project category">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">
+            <span class="pill-inner">All <span class="filter-count">23</span></span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false">
+            <span class="pill-inner">Mobile <span class="filter-count">8</span></span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">
+            <span class="pill-inner">Web <span class="filter-count">5</span></span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="desktop" aria-pressed="false">
+            <span class="pill-inner">Desktop <span class="filter-count">2</span></span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="tools" aria-pressed="false">
+            <span class="pill-inner">Tools <span class="filter-count">6</span></span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="ml" aria-pressed="false">
+            <span class="pill-inner">Machine learning <span class="filter-count">3</span></span>
+          </button>
+        </div>
+
+        <ul class="project-list" id="project-list">
+          <li data-category="tools">
+            <a class="project-card" href="case-study.html?slug=tara">
+              <div class="project-head">
+                <h3>TARA — Android Test Automation</h3>
+              </div>
+              <p class="project-desc">Builds and runs Android regression tests with Appium. Testers can inspect live screens, review device logs, and export test reports.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">Rust</span>
+                <span class="tag-chip">Appium 2</span>
+                <span class="tag-chip">QA Automation</span>
+              </div>
+            </a>
+          </li>
+
+          <li data-category="web">
+            <a class="project-card" href="case-study.html?slug=avia">
+              <div class="project-cover">
+                <img src="assets/projects/avia/cover.png" alt="AVIA — AI Affiliate Video Studio" width="1600" height="1000" fetchpriority="high" decoding="async">
+              </div>
+              <div class="project-head">
+                <h3>AVIA — AI Affiliate Video Studio</h3>
+              </div>
+              <p class="project-desc">Helps creators research affiliate products, review scripts, and render narrated videos in Indonesian.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">Rust</span>
+                <span class="tag-chip">Axum 0.8</span>
+                <span class="tag-chip">Remotion v4</span>
+              </div>
+            </a>
+          </li>
+
+          <li data-category="web">
+            <a class="project-card" href="case-study.html?slug=gaskarir">
+              <div class="project-cover">
+                <img src="assets/projects/gaskarir/cover.png" alt="GasKarir — AI Career Prep Suite" width="1600" height="1000" loading="lazy" decoding="async">
+              </div>
+              <div class="project-head">
+                <h3>GasKarir — AI Career Prep Suite</h3>
+              </div>
+              <p class="project-desc">Helps job seekers tailor their CVs, practise interviews, and track applications in one workspace.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">Next.js 16</span>
+                <span class="tag-chip">React 19</span>
+                <span class="tag-chip">Supabase</span>
+              </div>
+            </a>
+          </li>
+
+          <li data-category="tools">
+            <a class="project-card" href="case-study.html?slug=clipperin">
+              <div class="project-head">
+                <h3>Clipperin — AI Video Studio &amp; MCP</h3>
+              </div>
+              <p class="project-desc">Turns long videos into short clips using speech transcripts, suggested highlights, and automatic captions.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">Python</span>
+                <span class="tag-chip">FastAPI</span>
+                <span class="tag-chip">MCP Server</span>
+              </div>
+            </a>
+          </li>
+
+          <li data-category="desktop">
+            <a class="project-card" href="case-study.html?slug=rina">
+              <div class="project-cover">
+                <img src="assets/projects/rina/cover.png" alt="RINA — Desktop SSH Client" width="1600" height="1000" loading="lazy" decoding="async">
+              </div>
+              <div class="project-head">
+                <h3>RINA — Desktop SSH Client</h3>
+              </div>
+              <p class="project-desc">An SSH client for working across remote servers with split terminals, file transfers, and port forwarding.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">Rust</span>
+                <span class="tag-chip">Tauri 2</span>
+                <span class="tag-chip">React 19</span>
+              </div>
+            </a>
+          </li>
+
+          <li data-category="mobile">
+            <a class="project-card" href="case-study.html?slug=rameen">
+              <div class="project-cover">
+                <img src="assets/projects/rameen/cover.png" alt="Rameen — Japanese &amp; JLPT App" width="1600" height="1000" loading="lazy" decoding="async">
+              </div>
+              <div class="project-head">
+                <h3>Rameen — Japanese &amp; JLPT App</h3>
+              </div>
+              <p class="project-desc">Supports offline Japanese study with spaced repetition, vocabulary search, and JLPT practice exams.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">Flutter</span>
+                <span class="tag-chip">Rust FFI</span>
+                <span class="tag-chip">SM-2</span>
+              </div>
+            </a>
+          </li>
+
+          <li data-category="mobile">
+            <a class="project-card" href="case-study.html?slug=kapibrew">
+              <div class="project-cover">
+                <img src="assets/projects/kapibrew/cover.png" alt="Kapibrew — Pomodoro &amp; 2.5D Studio" width="1600" height="1000" loading="lazy" decoding="async">
+              </div>
+              <div class="project-head">
+                <h3>Kapibrew — Pomodoro &amp; 2.5D Studio</h3>
+              </div>
+              <p class="project-desc">Pairs a Pomodoro timer with a virtual bakery. Users can block distracting apps during focus sessions and review their activity over time.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">Flutter</span>
+                <span class="tag-chip">Rust FFI</span>
+                <span class="tag-chip">Kotlin</span>
+              </div>
+            </a>
+          </li>
+
+          <li data-category="mobile">
+            <a class="project-card" href="case-study.html?slug=sakulink">
+              <div class="project-cover">
+                <img src="assets/projects/sakulink/cover.png" alt="SakuLink — Offline Link Organizer" width="1600" height="1000" loading="lazy" decoding="async">
+              </div>
+              <div class="project-head">
+                <h3>SakuLink — Offline Link Organizer</h3>
+              </div>
+              <p class="project-desc">Saves links from the Android share menu, removes duplicates, and organises bookmarks into offline collections.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">Flutter</span>
+                <span class="tag-chip">Rust FFI</span>
+                <span class="tag-chip">OpenGraph</span>
+              </div>
+            </a>
+          </li>
+
+          <li data-category="mobile">
+            <a class="project-card" href="case-study.html?slug=sepurku">
+              <div class="project-cover">
+                <img src="assets/projects/sepurku/cover.png" alt="Sepurku — KRL &amp; GAPEKA Assistant" width="1600" height="1000" loading="lazy" decoding="async">
+              </div>
+              <div class="project-head">
+                <h3>Sepurku — KRL &amp; GAPEKA Assistant</h3>
+              </div>
+              <p class="project-desc">Helps Indonesian rail passengers plan transfers, check offline timetables, and receive alerts before their stop.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">Flutter</span>
+                <span class="tag-chip">Rust FFI</span>
+                <span class="tag-chip">flutter_map</span>
+              </div>
+            </a>
+          </li>
+
+          <li data-category="mobile">
+            <a class="project-card" href="case-study.html?slug=moneyku">
+              <div class="project-cover">
+                <img src="assets/projects/moneyku/cover.png" alt="Moneyku — Finance &amp; Moku AI" width="1600" height="1000" loading="lazy" decoding="async">
+              </div>
+              <div class="project-head">
+                <h3>Moneyku — Finance &amp; Moku AI</h3>
+              </div>
+              <p class="project-desc">Tracks personal, household, and business finances offline, with receipt scanning and spending reports.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">Flutter</span>
+                <span class="tag-chip">Rust FFI</span>
+                <span class="tag-chip">Moku AI</span>
+              </div>
+            </a>
+          </li>
+
+          <li data-category="mobile web">
+            <a class="project-card" href="case-study.html?slug=pdfin">
+              <div class="project-cover">
+                <img src="assets/projects/pdfin/cover.png" alt="Pdfin — Offline PDF &amp; Image Studio" width="1600" height="1000" loading="lazy" decoding="async">
+              </div>
+              <div class="project-head">
+                <h3>Pdfin — Offline PDF &amp; Image Studio</h3>
+              </div>
+              <p class="project-desc">Provides offline PDF editing on Android and in a desktop browser, including document merging, text recognition, and signing.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">Rust</span>
+                <span class="tag-chip">Android JNI</span>
+                <span class="tag-chip">WebView</span>
+              </div>
+            </a>
+          </li>
+
+          <li data-category="mobile">
+            <a class="project-card" href="case-study.html?slug=unscroll">
+              <div class="project-cover">
+                <img src="assets/projects/unscroll/cover.png" alt="Unscroll — Doomscroll Blocker" width="1600" height="1000" loading="lazy" decoding="async">
+              </div>
+              <div class="project-head">
+                <h3>Unscroll — Doomscroll Blocker</h3>
+              </div>
+              <p class="project-desc">Helps Android users limit short-video viewing with check-in prompts and optional feed blocking.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">Flutter</span>
+                <span class="tag-chip">Rust FFI</span>
+                <span class="tag-chip">AccessibilityService</span>
+              </div>
+            </a>
+          </li>
+
+          <li data-category="web">
+            <a class="project-card" href="case-study.html?slug=simaset">
+              <div class="project-cover">
+                <img src="assets/projects/simaset/cover.png" alt="SIMASET — Asset Management System" width="1600" height="1000" loading="lazy" decoding="async">
+              </div>
+              <div class="project-head">
+                <h3>SIMASET — Asset Management System</h3>
+              </div>
+              <p class="project-desc">Tracks office asset loans for Diskominfo Kabupaten Cirebon, from employee requests and approvals to returns and reporting.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">Laravel 10</span>
+                <span class="tag-chip">PHP 8.1</span>
+                <span class="tag-chip">MySQL</span>
+              </div>
+            </a>
+          </li>
+          <li data-category="mobile">
+            <a class="project-card" href="case-study.html?slug=vera">
+              <div class="project-cover">
+                <img src="assets/projects/vera/cover.webp" alt="VERA" width="1200" height="750" loading="lazy" decoding="async">
+              </div>
+              <div class="project-head"><h3>VERA</h3></div>
+              <p class="project-desc">Tracks vehicle expenses, service history, and fuel purchases on Android. Records stay on the device.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">Flutter</span>
+                <span class="tag-chip">Rust FFI</span>
+                <span class="tag-chip">SQLite</span>
+              </div>
+            </a>
+          </li>
+          <li data-category="tools">
+            <a class="project-card" href="case-study.html?slug=sublive">
+              <div class="project-head"><h3>SubLive</h3></div>
+              <p class="project-desc">Generates timestamped subtitles from a video or browser tab using speech recognition on the device.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">JavaScript</span>
+                <span class="tag-chip">Whisper</span>
+                <span class="tag-chip">Web Workers</span>
+              </div>
+            </a>
+          </li>
+          <li data-category="tools">
+            <a class="project-card" href="case-study.html?slug=dewi">
+              <div class="project-head"><h3>DEWI</h3></div>
+              <p class="project-desc">Records narrated browser walkthroughs on Windows, with cursor movements and zoom cues that follow the demonstration.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">TypeScript</span>
+                <span class="tag-chip">Playwright</span>
+                <span class="tag-chip">Chrome DevTools Protocol</span>
+              </div>
+            </a>
+          </li>
+          <li data-category="web">
+            <a class="project-card" href="case-study.html?slug=aksaraku">
+              <div class="project-cover">
+                <img src="assets/projects/aksaraku/cover.webp" alt="Aksaraku" width="1200" height="750" loading="lazy" decoding="async">
+              </div>
+              <div class="project-head"><h3>Aksaraku</h3></div>
+              <p class="project-desc">Publishes Indonesian poetry with reader accounts, a searchable archive, and an editorial dashboard.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">Next.js</span>
+                <span class="tag-chip">TypeScript</span>
+                <span class="tag-chip">GSAP</span>
+              </div>
+            </a>
+          </li>
+          <li data-category="desktop">
+            <a class="project-card" href="case-study.html?slug=mira">
+              <div class="project-cover">
+                <img src="assets/projects/mira/laptop-cover.webp" alt="MIRA document conversion workspace on a laptop" width="1672" height="941" loading="lazy" decoding="async">
+              </div>
+              <div class="project-head"><h3>MIRA</h3></div>
+              <p class="project-desc">Converts documents and scanned pages into editable Markdown on Windows. Readers can review, reorder, and merge the results locally.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">Python</span>
+                <span class="tag-chip">OCR</span>
+                <span class="tag-chip">Markdown</span>
+              </div>
+            </a>
+          </li>
+          <li data-category="ml">
+            <a class="project-card" href="case-study.html?slug=fraud-detection">
+              <div class="project-head"><h3>Credit Card Fraud Detection</h3></div>
+              <p class="project-desc">Compares classification and anomaly detection models on imbalanced transaction data.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">Python</span>
+                <span class="tag-chip">XGBoost</span>
+                <span class="tag-chip">Streamlit</span>
+              </div>
+            </a>
+          </li>
+          <li data-category="ml">
+            <a class="project-card" href="case-study.html?slug=house-price-prediction">
+              <div class="project-head"><h3>Jakarta House Price Prediction</h3></div>
+              <p class="project-desc">Estimates house prices in Jakarta using linear regression and tree-based models, with predictions available through a web interface and API.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">Python</span>
+                <span class="tag-chip">Streamlit</span>
+                <span class="tag-chip">FastAPI</span>
+              </div>
+            </a>
+          </li>
+          <li data-category="ml">
+            <a class="project-card" href="case-study.html?slug=telco-churn-prediction">
+              <div class="project-head"><h3>Telco Customer Churn</h3></div>
+              <p class="project-desc">Compares baseline and tuned classifiers for predicting customer churn, with evaluation results in Streamlit.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">Python</span>
+                <span class="tag-chip">Optuna</span>
+                <span class="tag-chip">Streamlit</span>
+              </div>
+            </a>
+          </li>
+          <li data-category="tools">
+            <a class="project-card" href="case-study.html?slug=findmyjob">
+              <div class="project-head"><h3>FindMyJob</h3></div>
+              <p class="project-desc">Matches vacancies to a CV and organises them in Google Sheets. Applicants review each application before submission.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">Python</span>
+                <span class="tag-chip">Playwright</span>
+                <span class="tag-chip">Google Sheets</span>
+              </div>
+            </a>
+          </li>
+          <li data-category="tools">
+            <a class="project-card" href="case-study.html?slug=frenbot">
+              <div class="project-head"><h3>Frenbot</h3></div>
+              <p class="project-desc">Lets Smartfren subscribers monitor their quota and manage account services through Telegram or a command-line client.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">Python</span>
+                <span class="tag-chip">Telegram</span>
+                <span class="tag-chip">MCP</span>
+              </div>
+            </a>
+          </li>
+        </ul>
+
+        <button type="button" class="btn-glass glass" data-show-more>Show more projects</button>
+      </section>
+
+      <!-- Experience -->
+      <section class="section reveal" id="experience" aria-labelledby="exp-title">
+        <h2 class="sec-title" id="exp-title">Experience</h2>
+
+        <ol class="exp-list">
+          <li>
+            <div class="exp-grid">
+              <div class="exp-line" aria-hidden="true"></div>
+              <div class="exp-when">
+                <span class="tabular">Jan 2026 – Feb 2026</span>
+                <span>internship</span>
+              </div>
+              <span class="exp-badge"><img src="assets/organizations/diskominfo-cirebon.png" alt="" decoding="async"></span>
+
+              <div class="exp-body">
+                <button type="button" class="exp-toggle" aria-expanded="true" aria-controls="exp-1">
+                  <span>
+                    <span class="exp-role">Web Developer Intern</span>
+                    <span class="exp-org">Dinas Komunikasi dan Informatika Kabupaten Cirebon</span>
+                    <span class="exp-when-mobile">Jan 2026 – Feb 2026 · internship</span>
+                  </span>
+                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"/>
+                  </svg>
+                </button>
+                <div class="exp-panel" id="exp-1" data-open="true">
+                  <div class="exp-panel-inner">
+                    <div class="exp-panel-content">
+                      <ul>
+                        <li>Developed SIMASET (Laravel 10, MySQL, PHPSpreadsheet) to digitize office asset borrowing and multi-role approval workflows.</li>
+                        <li>Built role-specific dashboards and Excel import/export reporting.</li>
+                        <li>Delivered reporting dashboards for administrators and officers.</li>
+                      </ul>
+                      <a class="hl-link" href="case-study.html?slug=simaset" data-highlight="off">Read SIMASET case study →</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <div class="exp-grid">
+              <div class="exp-line" aria-hidden="true"></div>
+              <div class="exp-when">
+                <span class="tabular">Jul 2025 – Sep 2025</span>
+                <span>internship</span>
+              </div>
+              <span class="exp-badge"><img src="assets/organizations/telkomsel.png" alt="" decoding="async"></span>
+
+              <div class="exp-body">
+                <button type="button" class="exp-toggle" aria-expanded="true" aria-controls="exp-2">
+                  <span>
+                    <span class="exp-role">Friendly User Testing Representative Intern</span>
+                    <span class="exp-org">PT Telekomunikasi Selular (Telkomsel)</span>
+                    <span class="exp-when-mobile">Jul 2025 – Sep 2025 · internship</span>
+                  </span>
+                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"/>
+                  </svg>
+                </button>
+                <div class="exp-panel" id="exp-2" data-open="true">
+                  <div class="exp-panel-inner">
+                    <div class="exp-panel-content">
+                      <ul>
+                        <li>Executed requirement-based manual test cases on Telkomsel digital products within Strategic Delivery (FUT) workstream.</li>
+                        <li>Documented bugs, usability findings, and actionable triage notes across releases.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Certificates -->
+      <section class="section reveal" id="certificates" aria-labelledby="cert-title">
+        <h2 class="sec-title" id="cert-title">certificates</h2>
+
+        <div class="cert-grid">
+          <a class="cert-card" href="https://dicoding.com/certificates/MRZMVWGK3ZYQ" target="_blank" rel="noopener noreferrer">
+            <img class="cert-preview" src="assets/certificates/machine-learning-pemula.webp" alt="" width="1100" height="778" loading="lazy" decoding="async">
+            <span class="cert-title">Belajar Machine Learning untuk Pemula</span>
+            <span class="cert-meta"><span>Dicoding Indonesia</span><span>Dec 2026</span></span>
+          </a>
+          <a class="cert-card" href="assets/certificates/web3-blockchain.pdf" target="_blank" rel="noopener noreferrer">
+            <img class="cert-preview" src="assets/certificates/web3-blockchain.webp" alt="" width="1100" height="619" loading="lazy" decoding="async">
+            <span class="cert-title">Web 3.0 &amp; Blockchain</span>
+            <span class="cert-meta"><span>MySkill</span><span>Dec 2026</span></span>
+          </a>
+          <a class="cert-card" href="assets/certificates/software-quality-assurance.pdf" target="_blank" rel="noopener noreferrer">
+            <img class="cert-preview" src="assets/certificates/software-quality-assurance.webp" alt="" width="1100" height="619" loading="lazy" decoding="async">
+            <span class="cert-title">Software Quality Assurance</span>
+            <span class="cert-meta"><span>MySkill</span><span>Dec 2026</span></span>
+          </a>
+          <a class="cert-card" href="assets/certificates/artificial-intelligence.pdf" target="_blank" rel="noopener noreferrer">
+            <img class="cert-preview" src="assets/certificates/artificial-intelligence.webp" alt="" width="1100" height="619" loading="lazy" decoding="async">
+            <span class="cert-title">Artificial Intelligence</span>
+            <span class="cert-meta"><span>MySkill</span><span>Dec 2026</span></span>
+          </a>
+          <a class="cert-card" href="https://dicoding.com/certificates/RVZKR4YE4PD5" target="_blank" rel="noopener noreferrer">
+            <img class="cert-preview" src="assets/certificates/python.webp" alt="" width="1100" height="778" loading="lazy" decoding="async">
+            <span class="cert-title">Memulai Pemrograman dengan Python</span>
+            <span class="cert-meta">
+              <span>Dicoding Indonesia</span>
+              <span>Apr 2024</span>
+            </span>
+          </a>
+          <a class="cert-card" href="https://dicoding.com/certificates/QLZ97800DP5D" target="_blank" rel="noopener noreferrer">
+            <img class="cert-preview" src="assets/certificates/visualisasi.webp" alt="" width="1100" height="778" loading="lazy" decoding="async">
+            <span class="cert-title">Belajar Dasar Visualisasi Data</span>
+            <span class="cert-meta">
+              <span>Dicoding Indonesia</span>
+              <span>Apr 2024</span>
+            </span>
+          </a>
+          <a class="cert-card" href="https://dicoding.com/certificates/JMZV323NOPN9" target="_blank" rel="noopener noreferrer">
+            <img class="cert-preview" src="assets/certificates/javascript.webp" alt="" width="1100" height="778" loading="lazy" decoding="async">
+            <span class="cert-title">Belajar Dasar Pemrograman JavaScript</span>
+            <span class="cert-meta">
+              <span>Dicoding Indonesia</span>
+              <span>Apr 2024</span>
+            </span>
+          </a>
+          <a class="cert-card" href="https://dicoding.com/certificates/53XED967RPRN" target="_blank" rel="noopener noreferrer">
+            <img class="cert-preview" src="assets/certificates/datascience.webp" alt="" width="1100" height="778" loading="lazy" decoding="async">
+            <span class="cert-title">Belajar Dasar Data Science</span>
+            <span class="cert-meta">
+              <span>Dicoding Indonesia</span>
+              <span>Apr 2025</span>
+            </span>
+          </a>
+          <a class="cert-card" href="https://dicoding.com/certificates/RVZKW5N0MZD5" target="_blank" rel="noopener noreferrer">
+            <img class="cert-preview" src="assets/certificates/ai.webp" alt="" width="1100" height="778" loading="lazy" decoding="async">
+            <span class="cert-title">Belajar Dasar AI</span>
+            <span class="cert-meta">
+              <span>Dicoding Indonesia</span>
+              <span>Apr 2025</span>
+            </span>
+          </a>
+          <a class="cert-card" href="assets/certificates/toefl.pdf" target="_blank" rel="noopener noreferrer">
+            <img class="cert-preview" src="assets/certificates/toefl.webp" alt="" width="1100" height="778" loading="lazy" decoding="async">
+            <span class="cert-title">TOEFL Prediction Test — Score 580</span>
+            <span class="cert-meta">
+              <span>Central Course (Kampung Inggris Pare)</span>
+              <span>Oct 2026</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section reveal" id="contact" aria-labelledby="contact-title">
+        <h2 class="sec-title" id="contact-title">let's work together</h2>
+
+        <div class="contact-block">
+          <p>I'm seeking roles in Software Engineering, AI Engineering, and QA Automation. Reach out via email, LinkedIn, or download my CV.</p>
+          <div class="contact-actions">
+            <a class="contact-pill contact-pill--primary" href="mailto:fathirhidayahramadhan@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <span>fathirhidayahramadhan@gmail.com</span>
+            </a>
+            <button type="button" class="contact-pill" data-copy-email="fathirhidayahramadhan@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+              </svg>
+              <span>Copy email</span>
+            </button>
+            <a class="contact-pill" href="https://www.linkedin.com/in/fathirhidayahramadhan/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a class="contact-pill" href="https://github.com/fathirramadhan-web" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1-.02-1.96-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.17a10.9 10.9 0 0 1 5.74 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.23 2.75.12 3.04.73.8 1.17 1.82 1.17 3.08 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.77-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a class="contact-pill" href="assets/cv/CV_Fathir%20Hidayah%20Ramadhan.pdf" download="CV_Fathir_Hidayah_Ramadhan.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" x2="12" y1="15" y2="3"/>
+              </svg>
+              <span>Download CV</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 Fathir Hidayah Ramadhan</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/fathirramadhan-web" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/fathirhidayahramadhan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:fathirhidayahramadhan@gmail.com">Email</a>
+        <a href="assets/cv/CV_Fathir%20Hidayah%20Ramadhan.pdf" download="CV_Fathir_Hidayah_Ramadhan.pdf">CV</a>
       </nav>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="screen sub" id="screen-projects" aria-label="Projects">
-      <div class="screen-bar">
-        <div class="screen-head"><span class="ransom" data-ransom="PROJECTS"></span></div>
-        <button class="back-hint" data-back>← BACK</button>
-      </div>
-      <div class="grid-label"><span class="bar"></span>Featured</div>
-      <div id="feat-grid" class="grid"></div>
-      <div class="grid-label"><span class="bar"></span>All repositories</div>
-      <div id="repo-status">Contacting GitHub…</div>
-      <div id="repo-grid" class="grid"></div>
-    </section>
-
-    <!-- SKILLS -->
-    <section class="screen sub" id="screen-skills" aria-label="Skills">
-      <div class="screen-bar">
-        <div class="screen-head"><span class="ransom" data-ransom="SKILLS"></span></div>
-        <button class="back-hint" data-back>← BACK</button>
-      </div>
-      <div id="skills-body"></div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="screen sub align-right" id="screen-about" aria-label="About">
-      <div class="screen-bar">
-        <div class="screen-head"><span class="ransom" data-ransom="ABOUT"></span></div>
-        <button class="back-hint" data-back>← BACK</button>
-      </div>
-      <div class="paper">
-        <!-- Profile photo: assets/me.jpg -->
-        <figure class="about-photo">
-          <img src="assets/me.jpg" alt="Fathir Hidayah Ramadhan" onerror="this.parentElement.remove()">
-          <figcaption>Fathir · Telkom University Purwokerto</figcaption>
-        </figure>
-        <p class="quote">I design for <em>reliability by default</em> — multi-provider LLM fallback, offline-first Rust FFI cores, schema validation at every boundary, and automated E2E verification before release.</p>
-        <br>
-        <p>I am an Informatics Engineering graduate <span class="stamp">2022 – 2026 · GPA 3.72 / 4.00</span> from Telkom University Purwokerto working across <strong>AI Engineering, Software Engineering (Rust FFI, Flutter, Full-Stack), and QA Automation</strong>.</p>
-        <br>
-        <p>Across 24 shipped projects, I have built <strong>TARA</strong> (Rust + React 19 Appium 2 Android test automation), <strong>AVIA</strong> (Rust Axum + Remotion v4 AI video studio), <strong>GasKarir</strong> (Next.js 16 + Supabase AI career suite), <strong>Clipperin</strong> (FastAPI AI video studio + MCP server), <strong>RINA</strong> (Tauri 2 SSH desktop client), and offline-first Rust FFI + Flutter apps including <strong>Rameen</strong>, <strong>Kapibrew</strong>, <strong>SakuLink</strong>, <strong>Sepurku</strong>, <strong>Moneyku</strong>, <strong>Pdfin</strong>, and <strong>Unscroll</strong>.</p>
-        <br>
-        <p>I bridge requirements, architecture, AI orchestration (LLM, hybrid RAG, MCP servers, classical ML &amp; SHAP), and automated verification (Appium 2, Playwright/CDP, pytest, Vitest).</p>
-
-        <div class="about-exp">
-          <div class="about-subhead">Experience</div>
-          <div class="exp-item">
-            <div class="exp-top">
-              <strong>Web Developer Intern</strong>
-              <span class="exp-date">Jan 2026 – Feb 2026</span>
-            </div>
-            <div class="exp-org">Dinas Komunikasi dan Informatika Kabupaten Cirebon</div>
-            <p>Developed <strong>SIMASET</strong> (Laravel 10, MySQL, PHPSpreadsheet) to digitize office asset borrowing, multi-role approval workflows, Excel import/export, and reporting dashboards.</p>
-          </div>
-          <div class="exp-item">
-            <div class="exp-top">
-              <strong>Friendly User Testing Representative Intern</strong>
-              <span class="exp-date">Jul 2025 – Sep 2025</span>
-            </div>
-            <div class="exp-org">PT Telekomunikasi Selular (Telkomsel)</div>
-            <p>Performed manual testing on Telkomsel digital products, executing requirement-based test cases, documenting bugs and usability findings within the Strategic Delivery (FUT) workstream.</p>
-          </div>
-        </div>
-      </div>
-      <a class="cv-btn" href="assets/cv/CV_Fathir%20Hidayah%20Ramadhan.pdf" download="CV_Fathir_Hidayah_Ramadhan.pdf">
-        <span>⬇ Download my CV (PDF)</span>
-      </a>
-    </section>
-
-    <!-- CERTIFICATES -->
-    <section class="screen sub" id="screen-certificates" aria-label="Certificates">
-      <div class="screen-bar">
-        <div class="screen-head"><span class="ransom" data-ransom="CERTIFICATES"></span></div>
-        <button class="back-hint" data-back>← BACK</button>
-      </div>
-      <div class="grid-label"><span class="bar"></span>Credentials &amp; Certifications</div>
-      <div id="cert-grid" class="grid"></div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="screen sub align-right" id="screen-contact" aria-label="Contact">
-      <div class="screen-bar">
-        <div class="screen-head"><span class="ransom" data-ransom="CONTACT"></span></div>
-        <button class="back-hint" data-back>← BACK</button>
-      </div>
-      <div class="paper contact-intro">
-        <p>I am seeking roles in <strong>Software Engineering, AI Engineering, and Quality Assurance / QA Automation</strong>. Reach out directly via email or send a message below:</p>
-      </div>
-      <div class="contact-list">
-        <a class="contact-chip" href="mailto:fathirhidayahramadhan@gmail.com"><span>Email ✉</span></a>
-        <a class="contact-chip" href="https://www.linkedin.com/in/fathirhidayahramadhan/" target="_blank" rel="noopener"><span>LinkedIn ↗</span></a>
-        <a class="contact-chip" href="https://github.com/fathirramadhan-web" target="_blank" rel="noopener"><span>GitHub ↗</span></a>
-        <a class="contact-chip" href="assets/cv/CV_Fathir%20Hidayah%20Ramadhan.pdf" download="CV_Fathir_Hidayah_Ramadhan.pdf"><span>CV ⬇</span></a>
-      </div>
-
-      <!-- Message form — relayed to your inbox via formsubmit.co.
-           NOTE: the first-ever submission emails you a one-time activation link. -->
-      <form id="contact-form" class="paper contact-form-box" novalidate>
-        <div class="form-head">Send me a message</div>
-        <label class="field">
-          <span>Name</span>
-          <input type="text" name="name" required maxlength="100" autocomplete="name">
-        </label>
-        <label class="field">
-          <span>Your email</span>
-          <input type="email" name="email" required maxlength="150" autocomplete="email">
-        </label>
-        <label class="field">
-          <span>Message</span>
-          <textarea name="message" required rows="5" maxlength="3000"></textarea>
-        </label>
-        <!-- honeypot: bots fill this, humans never see it -->
-        <input type="text" name="_honey" tabindex="-1" autocomplete="off"
-               style="position:absolute;left:-5000px" aria-hidden="true">
-        <div class="form-foot">
-          <button type="submit" class="cv-btn form-send"><span>Send it ➤</span></button>
-          <div id="form-status" role="status"></div>
-        </div>
-      </form>
-    </section>
-
+    </footer>
   </div>
 
-  <div id="hud-bottom">
-    <span class="hud-hint"><span class="key">↑↓</span>Select</span>
-    <span class="hud-hint"><span class="key">Enter</span>Confirm</span>
-    <span class="hud-back" data-back role="button" tabindex="0"><span class="key">Esc</span>Back</span>
-    <span style="margin-left:auto;opacity:.8" id="clock"></span>
-  </div>
-</div>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
 
-<!-- MVC: model = data, view = DOM, controller = events -->
-<script src="js/model.js?v=10" defer></script>
-<script src="js/view.js?v=10" defer></script>
-<script src="js/controller.js?v=10" defer></script>
+  <dialog class="avatar-dialog" id="avatar-dialog" aria-label="Full profile picture">
+    <div class="avatar-dialog-inner">
+      <button type="button" class="icon-btn glass avatar-dialog-close" data-close-avatar aria-label="Close profile picture">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+      <img src="assets/me.jpg" alt="Fathir Hidayah Ramadhan full portrait" width="720" height="1280">
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var dialog = document.getElementById("avatar-dialog");
+      var openBtn = document.querySelector("[data-open-avatar]");
+      var closeBtn = dialog && dialog.querySelector("[data-close-avatar]");
+      if (!dialog || !openBtn) return;
+      openBtn.addEventListener("click", function () {
+        if (typeof dialog.showModal === "function") dialog.showModal();
+        else dialog.setAttribute("open", "");
+      });
+      if (closeBtn) {
+        closeBtn.addEventListener("click", function () {
+          if (typeof dialog.close === "function") dialog.close();
+          else dialog.removeAttribute("open");
+        });
+      }
+      dialog.addEventListener("click", function (e) {
+        if (e.target === dialog) {
+          if (typeof dialog.close === "function") dialog.close();
+          else dialog.removeAttribute("open");
+        }
+      });
+    })();
+  </script>
+
+  <script src="js/projects-data.js?v=18" defer></script>
+  <script src="js/main.js?v=12" defer></script>
 </body>
 </html>
