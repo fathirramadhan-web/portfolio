@@ -1,6 +1,6 @@
-# Editorial Portfolio & Project Case Studies — Fathir Hidayah Ramadhan
+# Portfolio — Fathir Hidayah Ramadhan
 
-A minimalist editorial portfolio inspired by [revanferdinand.net](https://revanferdinand.net) with dedicated per-project case study pages inspired by [tukucode.com](https://tukucode.com), built with vanilla HTML, CSS, and JavaScript.
+A minimalist editorial portfolio with dedicated per-project case study pages, built with vanilla HTML, CSS, and JavaScript.
 
 ## Live
 
