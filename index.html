@@ -190,7 +190,7 @@
 
         <div class="filter-bar glass" role="group" aria-label="Project category">
           <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">
-            <span class="pill-inner">All <span class="filter-count">23</span></span>
+            <span class="pill-inner">All <span class="filter-count">24</span></span>
           </button>
           <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false">
             <span class="pill-inner">Mobile <span class="filter-count">8</span></span>
@@ -202,7 +202,7 @@
             <span class="pill-inner">Desktop <span class="filter-count">2</span></span>
           </button>
           <button type="button" class="filter-btn" data-filter="tools" aria-pressed="false">
-            <span class="pill-inner">Tools <span class="filter-count">6</span></span>
+            <span class="pill-inner">Tools <span class="filter-count">7</span></span>
           </button>
           <button type="button" class="filter-btn" data-filter="ml" aria-label="Machine learning, 3 projects" aria-pressed="false">
             <span class="pill-inner"><span class="filter-label-full">Machine learning</span><span class="filter-label-short">ML</span> <span class="filter-count">3</span></span>
@@ -211,7 +211,26 @@
 
         <ul class="project-list" id="project-list">
           <li data-category="tools">
+            <a class="project-card" href="case-study.html?slug=oneforall">
+              <div class="project-cover" style="aspect-ratio: 1672 / 941">
+                <img src="assets/projects/oneforall/banner.webp" alt="OneForAll browser toolkit on a laptop" width="1672" height="941" decoding="async">
+              </div>
+              <div class="project-head">
+                <h3>OneForAll — Browser Toolkit</h3>
+              </div>
+              <p class="project-desc">Brings 142 browser tools into one workspace for tasks such as merging PDFs, resizing images, formatting JSON, and generating QR codes.</p>
+              <div class="project-meta-tags">
+                <span class="tag-chip">React</span>
+                <span class="tag-chip">TypeScript</span>
+                <span class="tag-chip">Vite</span>
+              </div>
+            </a>
+          </li>
+          <li data-category="tools">
             <a class="project-card" href="case-study.html?slug=tara">
+              <div class="project-cover" style="aspect-ratio: 1672 / 941">
+                <img src="assets/projects/tara/cover.png" alt="TARA Android test automation dashboard on a laptop" width="1672" height="941" decoding="async">
+              </div>
               <div class="project-head">
                 <h3>TARA — Android Test Automation</h3>
               </div>
@@ -797,7 +816,7 @@
     })();
   </script>
 
-  <script src="js/projects-data.js?v=18" defer></script>
+  <script src="js/projects-data.js?v=21" defer></script>
   <script src="js/main.js?v=12" defer></script>
 </body>
 </html>

@@ -584,33 +584,6 @@ html.dark .cs-theme-btn .icon-moon {
 }
 
 /* Architecture flow strip */
-.cs-arch-flow {
-  margin-top: 0.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.9rem 1rem;
-  border-radius: 0.85rem;
-  border: 1px solid var(--border-70);
-  background: color-mix(in srgb, var(--card) 72%, transparent);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--fg);
-}
-
-.cs-arch-flow .node {
-  padding: 0.2rem 0.55rem;
-  border-radius: 0.45rem;
-  background: var(--muted);
-  border: 1px solid var(--border-70);
-}
-
-.cs-arch-flow .arrow {
-  color: var(--primary);
-  font-weight: 600;
-}
-
 /* Gallery */
 .cs-gallery {
   margin-top: 1rem;

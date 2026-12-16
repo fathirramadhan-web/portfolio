@@ -151,7 +151,6 @@
 
     const hasArch =
       Boolean(p.architecture) ||
-      (Array.isArray(p.archFlow) && p.archFlow.length > 0) ||
       (Array.isArray(p.stack) && p.stack.length > 0);
 
     if (hasArch) {
@@ -164,13 +163,6 @@
 
       if (p.architecture) {
         archHtml += "<p>" + esc(p.architecture) + "</p>";
-      }
-
-      if (Array.isArray(p.archFlow) && p.archFlow.length > 0) {
-        const flowNodes = p.archFlow
-          .map((node) => '<span class="node">' + esc(node) + "</span>")
-          .join('<span class="arrow">→</span>');
-        archHtml += '<div class="cs-arch-flow">' + flowNodes + "</div>";
       }
 
       if (Array.isArray(p.stack) && p.stack.length > 0) {
@@ -274,7 +266,7 @@
     }
     if (title) title.textContent = p.title;
     if (lede) lede.textContent = p.lede || p.desc || "";
-    if (cover && coverImg && showProjectMedia && p.cover) {
+    if (cover && coverImg && (showProjectMedia || p.showCover) && p.cover) {
       coverImg.src = p.cover;
       coverImg.alt = p.title + " cover";
       cover.hidden = false;

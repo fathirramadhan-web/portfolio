@@ -6,7 +6,48 @@
 
 window.PORTFOLIO_PROJECTS = [
   {
+    "slug": "oneforall",
+    "cover": "assets/projects/oneforall/banner.webp",
+    "showCover": true,
+    "title": "OneForAll — Browser Toolkit",
+    "shortTitle": "OneForAll",
+    "role": "Frontend Developer",
+    "category": "tools",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Vite"
+    ],
+    "desc": "Brings 142 browser tools into one workspace for tasks such as merging PDFs, resizing images, formatting JSON, and generating QR codes.",
+    "lede": "A browser workspace that matches a file or clipboard entry to compatible tools. Each of its 142 utilities has a direct link and can be opened without an account.",
+    "linkUrl": "https://github.com/fathirramadhan-web/OneForAll",
+    "linkLabel": "GitHub Repository",
+    "context": "Someone holding a PDF may know what they want to do before they know the name of the tool. OneForAll supports both starting points. Dropping a file on Home suggests compatible operations, while search, category filters, and a keyboard command palette give returning users a direct route to a familiar utility.",
+    "responsibilities": [
+      "Built a searchable catalogue with shareable routes and keyboard access through the command palette.",
+      "Matched dropped files and pasted text to suitable workspaces and carried the selected input into the chosen tool.",
+      "Connected individual workspaces to shared navigation, favourites, and recent tools, with settings stored in the browser.",
+      "Supported task-specific output, including PNG and SVG downloads from the QR code preview."
+    ],
+    "architecture": "React Router resolves each tool address against shared metadata for its slug, category, keywords, and network requirements. A Vite module registry loads the selected React component on demand. Each component owns its controls and output, while the application shell handles navigation and preferences. Most processing takes place on the device.",
+    "stack": [
+      "React 18",
+      "TypeScript",
+      "React Router",
+      "Vite",
+      "Tailwind CSS",
+      "pdf-lib",
+      "PDF.js",
+      "qrcode"
+    ],
+    "challenges": [
+      "Loading every document and image library at startup would make a quick task pay for unrelated tools. Loading modules by slug lets the catalogue remain available while the selected workspace brings in its implementation.",
+      "Offline use depends on which resources a tool needs. The production service worker caches the shell and same-origin assets as they are used. Tools that download models, such as OCR, need their resources available before they can be used offline."
+    ]
+  },
+  {
     slug: "tara",
+    showCover: true,
     title: "TARA — Test Android Releases Automatically",
     shortTitle: "TARA",
 
@@ -33,7 +74,6 @@ window.PORTFOLIO_PROJECTS = [
     ],
     architecture: "TARA is structured around a Rust workspace pairing a Tokio async execution engine with an Axum HTTP/WebSocket server and an embedded rusqlite database. A native reqwest-based W3C WebDriver client speaks directly to Appium 2 UiAutomator2 alongside ADB device bridges. The UI layer connects to the Axum backend for the visual test builder, live XML/WebView inspector (using roxmltree and ranked locator scoring), Virtual Android Simulator, and APK vault. Test runs flow into dedicated report generators that export Standalone HTML, JUnit XML, and Allure JSON artifacts.",
     stack: ["Rust", "Tokio", "Axum", "Appium 2", "W3C WebDriver", "ADB", "rusqlite", "roxmltree", "reqwest", "REST / WebSocket", "Allure / JUnit", "React 19"],
-    archFlow: ["React 19 Command Center", "Axum REST / WebSocket", "Tokio Test Engine", "Appium 2 / ADB Client", "Embedded SQLite & Reports"],
     challenges: [
       "Flaky Android selectors caused frequent false negatives during E2E runs. Combining roxmltree-based live XML and WebView inspection with ranked locator scoring let engineers pick stable selectors before tests reached CI.",
       "Coordinating multiple Appium 2 sessions and ADB commands without blocking execution required isolating the Tokio parallel scheduler from device I/O and embedding SQLite telemetry locally. The resulting engine validated Moneyku in 41.46s with 6/6 suites passing and 16 defects surfaced in a single run."
@@ -73,7 +113,6 @@ window.PORTFOLIO_PROJECTS = [
     ],
     architecture: "AVIA compiles into a single server-side rendered Rust binary (`avia-rs`) using Axum 0.8, Tokio, and SQLx over a 22-table PostgreSQL database. Job orchestration runs 15-point product research across 15 TikTok Shop categories and feeds a script generator covering 14 formats, 10 angles, and 6 styles. Indonesian TTS audio and scene specs travel into a Remotion v4 pipeline rendering 9:16 1080x1920 30fps video. Sensitive credentials are sealed with AES-256-GCM, while an editorial approval gate (`pending_approval` -> `approved`/`rejected`) and idempotent schedules govern TikTok OAuth v2 PKCE publishing.",
     stack: ["Rust", "Axum 0.8", "Tokio", "SQLx", "PostgreSQL", "Remotion v4", "TikTok Shop API", "Indonesian TTS", "AES-256-GCM", "OAuth 2 PKCE", "SSR"],
-    archFlow: ["TikTok Shop Research", "15-Pt Scoring Engine", "Script & ID TTS", "Remotion 9:16 Render", "Human Approval Gate", "Idempotent Publish"],
     challenges: [
       "Generative affiliate content often drifts into exaggerated performance claims or unverified metrics. AVIA solved this with structured `hands_on` vs `research_based` provenance tags, anti-overclaim filters, and a mandatory human-in-the-loop `pending_approval` state before publishing.",
       "Coordinating OAuth v2 PKCE credentials, audio/video render jobs, and multi-table state transitions in one deployable service required AES-256-GCM secret encryption, SQLx transactions across 22 PostgreSQL tables, and idempotent scheduling keys to prevent duplicate uploads."
@@ -113,7 +152,6 @@ window.PORTFOLIO_PROJECTS = [
     ],
     architecture: "GasKarir runs on Next.js 16 App Router with React 19 and strict TypeScript, backed by Supabase across 16 RLS-enabled tables. Feature routes bundle six core modules: ATS CV analyzer, LaTeX/DOCX CV builder, TTS/STT mock interviews, 142-item assessment prep, JobSpy job finder with AI match scoring, and job tracker. Server routes validate inputs with Zod v4, enforce double-submit CSRF tokens, and rate-limit requests via Upstash Redis. AI operations use OpenRouter with automatic Gemini fallback, verified by Vitest tests.",
     stack: ["Next.js 16", "React 19", "TypeScript", "Supabase", "PostgreSQL RLS", "OpenRouter", "Gemini", "JobSpy", "Zod v4", "Upstash Redis", "TTS / STT", "Vitest"],
-    archFlow: ["Next.js 16 App Router", "CSRF & Zod v4 Guard", "Upstash Rate Limiter", "OpenRouter / Gemini AI", "Supabase 16-Table RLS", "Vitest Suite"],
     challenges: [
       "Server actions and auth endpoints needed protection against duplicate submissions, abuse, and malformed payloads without hurting UX. Combining double-submit CSRF tokens, Zod v4 validation, and Upstash Redis rate limiting hardened mutations cleanly.",
       "Relying on a single LLM provider risked intermittent failures across CV analysis, mock interviews, and job matching. Implementing an OpenRouter-first routing layer with Gemini fallback kept all six modules responsive while Vitest tests guarded schema and parser contracts."
@@ -156,7 +194,6 @@ window.PORTFOLIO_PROJECTS = [
     ],
     architecture: "Clipperin is a Python FastAPI studio whose pipeline ingests source media through yt-dlp and generates transcripts via Whisper-compatible speech-to-text. A ranking layer scores candidate segments with OpenAI or Gemini LLMs and automatically falls back to deterministic heuristics when offline or unconfigured. Selected clips enter an FFmpeg render stage with face-detect dynamic zoom and automatic subtitle styling. Outputs and metadata are committed atomically to the Media Vault (`meta.json`) alongside a fault-tolerant job registry and an MCP stdio server interface.",
     stack: ["Python", "FastAPI", "yt-dlp", "Whisper STT", "OpenAI", "Gemini", "FFmpeg", "Face Detection", "MCP stdio", "pytest", "Playwright"],
-    archFlow: ["yt-dlp Ingest", "Whisper Transcript", "LLM / Heuristic Rank", "Face-Track Zoom", "FFmpeg + Subtitles", "Atomic Vault & MCP"],
     challenges: [
       "Long video transcodes and renders can crash mid-job or saturate local CPU. Designing a job registry with explicit progress, cancel, retry, and recovery states alongside atomic `meta.json` writes prevented corrupted vault entries and orphaned temp files.",
       "External LLM ranking cannot be assumed available on local workstations. Pairing OpenAI/Gemini scoring with a deterministic heuristic fallback ensured the clipping workflow stayed reliable offline while Playwright and pytest suites verified end-to-end regressions."
@@ -196,7 +233,6 @@ window.PORTFOLIO_PROJECTS = [
     ],
     architecture: "RINA is organized as a Rust workspace with four crates: `core` for shared models and vault logic, `ssh` wrapping russh 0.65 async sessions plus SFTP and port forwarding, `sync` for optional end-to-end encrypted synchronization, and `sync-server` as a self-hosted Axum 0.8 + PostgreSQL + JWT backend. Tauri 2 hosts a React 19/TypeScript/Vite renderer using zustand and WebGL xterm.js. Secrets are protected by an Argon2id KDF and XChaCha20-Poly1305 AEAD, with TOFU verification for host keys, all persisted via rusqlite.",
     stack: ["Rust", "Tauri 2", "russh 0.65", "React 19", "TypeScript", "Vite", "zustand", "xterm.js WebGL", "rusqlite", "Argon2id", "XChaCha20-Poly1305", "Axum 0.8", "PostgreSQL", "JWT"],
-    archFlow: ["Tauri 2 + React 19 UI", "russh Async SSH", "PTY / SFTP / Forward", "Vault (Argon2id + AEAD)", "Optional E2E Sync Server"],
     challenges: [
       "Encrypting host secrets locally without ever persisting master keys risked weak derivations. RINA binds vault material with Argon2id (64MiB, t=3, p=4), then HKDF-SHA256 derives an XChaCha20-Poly1305 key, keeping ciphertext useless without the passphrase.",
       "Mixing interactive PTYs, file transfers, and tunnels under one async SSH runtime can deadlock if reads and writes share a single path. Splitting the PTY into dedicated writer/reader queues per session kept terminal rendering fluid while russh handled backpressure independently."
@@ -239,7 +275,6 @@ window.PORTFOLIO_PROJECTS = [
     ],
     architecture: "Rameen separates UI from computational heavy lifting: a Flutter/Dart app renders six primary tabs while a Rust FFI core `rameen_core` (compiled to `librameen_core.so`) runs transliteration, fuzzy matching, SM-2 spaced repetition, and JLPT scoring. The app is fully offline-first with optional Gemini providing the Talk tab's roleplay tutor. Session and review state persists locally, keeping study possible without connectivity.",
     stack: ["Flutter", "Dart", "Rust FFI", "SM-2", "JLPT N5-N1", "Hiragana / Katakana", "Gemini", "Offline-first", "SQLite"],
-    archFlow: ["Flutter 6-Tab UI", "Rust FFI Core", "SM-2 Scheduler", "Cross-Script Fuzzy Search", "JLPT Scaled Mock", "Optional Gemini Roleplay"],
     challenges: [
       "Japanese input and lookups are inherently fragmented by script boundaries. Implementing a Rust fuzzy-search engine over romaji, kana, and kanji forms lets users type in whichever script they know and still retrieve the right entry offline.",
       "Keeping review timing robust without a server required embedding SM-2 scheduling directly in Rust and persisting review logs locally, so streak history and due cards survive airplane mode and app restarts."
@@ -282,7 +317,6 @@ window.PORTFOLIO_PROJECTS = [
     ],
     architecture: "Kapibrew combines a Flutter/Dart UI with a Rust FFI core (`kapibrew_core`) that procedurally composes a 10-track WAV ambient mixer and manages focus-session state. Native Kotlin code supplies UsageStatsManager-powered Deep Focus app blocking and exact alarms, while a 2.5D studio scene presents the Kapi companion, matcha baking, and unlockables (13 decor slots, 6 cases, 6 companions, 6-slot Bakery Box). Progress persists via JSON backup, and the app stays 100% free with no subscriptions.",
     stack: ["Flutter", "Dart", "Rust FFI", "Kotlin", "UsageStatsManager", "Native Alarms", "2.5D UI", "JSON Backup", "EN / ID"],
-    archFlow: ["Flutter Studio UI", "Rust FFI Audio + Focus", "Kotlin Deep-Focus Block", "Exact Alarms", "JSON Backup / Restore"],
     challenges: [
       "Deep focus requires blocking distracting apps at the OS level, which Flutter alone cannot enforce. A Kotlin AccessibilityService-style integration using UsageStatsManager and exact alarms provides the reliable blocking boundary, while the Rust core keeps audio generation lightweight across hundreds of sessions.",
       "Generating calming ambient music without shipping large audio assets called for a procedural composer in Rust that synthesizes up to 10 evolving WAV tracks in real time, keeping the APK small and the studio cozy."
@@ -325,7 +359,6 @@ window.PORTFOLIO_PROJECTS = [
     ],
     architecture: "SakuLink uses a Flutter/Dart interface over a Rust FFI core (`sakulink_core` exposing 21 C-ABI exports) for canonicalization and an atomic JSON store, with Kotlin surfacing native share intents (ACTION_SEND), Storage Access Framework, and AudioTrack. Metadata enrichment performs bounded OpenGraph scraping capped at `8s` timeout, `262 KB` HTML, and `2 MB` images, then caches thumbnails. A procedural Canvas mascot plays an 8-mood animation loop across six room backdrops (Warm Studio, Morning Garden, Cafe Corner, Calm Coast, Night Sky, Reading Nook) and folders nest two levels deep.",
     stack: ["Flutter", "Dart", "Rust FFI", "Kotlin", "OpenGraph", "SQLite", "Canvas Animation", "EN / ID", "Offline-first"],
-    archFlow: ["Share / ACTION_SEND", "Rust Canonical Dedup", "Bounded OpenGraph Scrape", "Thumbnail Cache", "Mascot Desk UI"],
     challenges: [
       "Saving the same link from different sources produced duplicates with variant prefixes. Normalizing protocol, `www.`, and trailing slashes in Rust before writing to the atomic JSON store eliminated silent fragmentation and kept lookups consistent.",
       "Fetching OpenGraph metadata over poor networks can stall the UI or balloon memory. Hard limits on the HTML (~262 KB) and image (~2 MB) size plus an 8-second timeout guarantee the organizer stays instant, with thumbnails cached for offline reuse."
@@ -368,7 +401,6 @@ window.PORTFOLIO_PROJECTS = [
     ],
     architecture: "Sepurku loads a bundled GAPEKA 2026 DJKA dataset (237 stations, 175 services, 279 train runs) into a Rust FFI core (`sepurku_core`) that computes deterministic KRL timetables, evaluates transfer hubs, and scores Best Choice routes. GPS and manual station markers feed Anti-Bablas alerts delivered through local notifications, vibration, an alarm bell, and Indonesian voice/TTS. A `flutter_map` corridor renders animated train positions, while optional Supabase email-OTP cloud sync falls back to SharedPreferences offline.",
     stack: ["Flutter", "Dart", "Rust FFI", "flutter_map", "GPS", "Supabase OTP", "SharedPreferences", "GAPEKA 2026", "KRL"],
-    archFlow: ["GAPEKA 2026 Dataset", "Rust Route Engine", "Best Choice Rank", "GPS / Manual Track", "Anti-Bablas Alerts", "Interactive Corridor Map"],
     challenges: [
       "Timetables must be correct even without connectivity, so the core parses and indexes the official DJKA dataset offline while evaluating deterministic KRL schedules for both Jabodetabek and the Yogyakarta-Solo-Palur corridor.",
       "Arrival alerts depend on knowing where a passenger is relative to upcoming stops. Fusing GPS fixes with manual progression and mapping them to 1/2/3/5-station thresholds lets the app warn with local notifications, vibration, and Indonesian voice clips without a server."
@@ -411,7 +443,6 @@ window.PORTFOLIO_PROJECTS = [
     ],
     architecture: "Moneyku is a Flutter app driven by a Rust FFI core (`moneyku_core`) exposing C ABI init/call/free_string over an RwLock-guarded JSON store, keeping all data local and private. The app supports personal/couple/business workspaces, aggregates cashflow into a 5-pillar health score, and parses receipts through an embedded OCR text parser. Gamified Streak and No-Spend calendars accompany the local Moku AI assistant; the whole install targets a <10 MB split-ABI APK with optional PIN lock and a Midnight Obsidian / Emerald theme system.",
     stack: ["Flutter", "Dart", "Rust FFI", "SQLite", "Local AI", "OCR", "Receipt Parsing", "Dual-tone Theme", "PIN Lock"],
-    archFlow: ["Flutter Workspace UI", "Rust FFI JSON Store", "5-Pillar Health Score", "Receipt OCR", "Moku Local AI", "Streak Calendar"],
     challenges: [
       "Guaranteeing privacy with a local AI assistant requires keeping inference and storage on-device. Running `moneyku_core` through a minimal C ABI over a RwLock JSON store lets Moku answer spending questions without ever sending data to a remote server.",
       "Budgeting across multiple personas normally implies shared cloud accounts. Modeling separate personal/couple/business workspaces and enforcing PIN lock reconciled a multi-user feel with strict offline confidentiality."
@@ -454,7 +485,6 @@ window.PORTFOLIO_PROJECTS = [
     ],
     architecture: "Pdfin runs as a Rust Axum/Tokio native engine bridged to Android through the JNI component `PdfinAndroid`, which a Material 3 WebView SPA calls over local HTTP. The service exposes 30 composable PDF and image tools, a built-in viewer with text search endpoints, thumbnails, and night mode, and a 150 MB request limit. Long-lived artifacts and categories live in an IndexedDB store called `PdfinVault` (Device Files, Processed, Scans, Favorites, Trash), enabling chained operations entirely offline.",
     stack: ["Rust", "Axum", "Tokio", "Android JNI", "WebView", "Material 3", "IndexedDB", "SPA", "PDF / Office / Markdown", "OCR"],
-    archFlow: ["Material 3 SPA", "JNI Bridge", "Rust Axum Engine", "30 Chained Tools", "PDF Viewer", "IndexedDB Vault"],
     challenges: [
       "Running large documents through multiple tools normally forces round-trips over the network. Binding the Rust engine through JNI and chaining tools client-side lets one upload feed consecutive operations, with a 150 MB request cap guarding memory.",
       "Searchable PDFs require indexable text even when the source is scanned. Exposing a search API and thumbnail renderer from the native core, alongside OCR and PDF/A conversion, keeps the on-device viewer truly self-sufficient."
@@ -497,7 +527,6 @@ window.PORTFOLIO_PROJECTS = [
     ],
     architecture: "Unscroll layers a Kotlin AccessibilityService, ForegroundService, and RestartReceiver over a Flutter/Riverpod UI and a Rust FFI core (`unscroll_core`) that hashes feed content with SHA-256/FNV-1a and evaluates mood (CALM/TIRED/FRIED). A 40-item sliding ring buffer holds video fingerprints so rewatches are recognized without storing text. The draggable Floating Counter Pill exposes live scroll counts, while Check-in and Hard Block interventions gate further swiping until midnight or user confirmation, verified by a built-in +10-test-swipe simulator.",
     stack: ["Flutter", "Riverpod", "Rust FFI", "Kotlin", "AccessibilityService", "SHA-256", "ForegroundService", "EN / ID"],
-    archFlow: ["Flutter Riverpod UI", "AccessibilityService Feed Watch", "Rust Hash + Mood Engine", "Ring Buffer Dedup", "Check-in / Hard Block"],
     challenges: [
       "Watching every feed would drain battery and privacy. Restricting detection to recognized short-video platforms and hashing only lightweight video fingerprints into a bounded 40-item ring buffer keeps the AccessibilityService cheap and private.",
       "Nudging users without nagging requires gradual intervention. Separating a low-friction Check-in from an escalating Hard Block (auto-resetting at midnight) preserves user autonomy while still stopping runaway scrolling."
@@ -537,7 +566,6 @@ window.PORTFOLIO_PROJECTS = [
     ],
     architecture: "SIMASET is a Laravel 10 application on PHP 8.1 with Blade views, Vite-bundled assets, and a MySQL database. Role middleware federates Administrator, Petugas/Officer, and Pegawai/Employee dashboards, each scoped to its permissions. Master-data modules cover Barang/stock, Bidang, Jabatan, Pegawai, and Petugas, while the borrowing lifecycle moves requests through validate and return tracking states. PHPSpreadsheet powers Excel import/export reports for audits and handoffs.",
     stack: ["Laravel 10", "PHP 8.1", "MySQL", "Blade", "Vite", "PHPSpreadsheet", "Role-based Auth", "Bootstrap-style UI"],
-    archFlow: ["Laravel 10 App", "Role Middleware", "Master Data Modules", "Borrowing Lifecycle", "Dashboards", "Excel Import/Export"],
     challenges: [
       "Mixing stock, personnel, and borrowing in one system creates complex permission boundaries. Multi-role middleware keeps Administrator, Petugas, and Pegawai views scoped while preserving a single ledger of asset truth.",
       "Legacy offices rely on spreadsheets, so locking data into the app would strand old records. Importing via PHPSpreadsheet and exporting department or period reports keeps the transition seamless and auditable."
@@ -578,13 +606,6 @@ window.PORTFOLIO_PROJECTS = [
       "Flutter",
       "Rust FFI",
       "SQLite"
-    ],
-    "archFlow": [
-      "Vehicle selection",
-      "Flutter entry form",
-      "Rust native interface",
-      "SQLite records",
-      "Vehicle insights and reminders"
     ],
     "gallery": [
       {
@@ -633,14 +654,6 @@ window.PORTFOLIO_PROJECTS = [
       "Whisper",
       "Web Workers"
     ],
-    "archFlow": [
-      "File or shared tab",
-      "16 kHz mono audio",
-      "Eight-second buffer",
-      "Whisper worker",
-      "Timed captions",
-      "SRT export"
-    ],
     "challenges": [
       "On slower devices, model size affects both startup time and recognition speed. Tiny is approximately 40 MB and favours speed. Base is approximately 80 MB and offers a higher-accuracy option for difficult audio.",
       "Tab capture depends on what the browser can share. File input provides a usable path on browsers without tab-audio capture, including Safari on iPhone. Timed segments also let a viewer replay a recording with captions aligned to its playback position."
@@ -674,13 +687,6 @@ window.PORTFOLIO_PROJECTS = [
       "TypeScript",
       "Playwright",
       "Chrome DevTools Protocol"
-    ],
-    "archFlow": [
-      "Scene definition",
-      "Playwright interaction",
-      "Browser frame capture",
-      "Narration and encoding",
-      "Video, stills and gallery"
     ],
     "gallery": [
       {
@@ -728,13 +734,6 @@ window.PORTFOLIO_PROJECTS = [
       "TypeScript",
       "GSAP"
     ],
-    "archFlow": [
-      "Editorial draft",
-      "Published collection",
-      "Search and archive",
-      "Signed-in reading",
-      "Discussion and moderation"
-    ],
     "challenges": [
       "Discovery and reading have different access requirements. Visitors can browse the catalogue, while the full poem and attributed discussion sit behind reader sign-in. Editorial routes are reserved for the administrator.",
       "File-backed storage makes a small publication easy to run without a separate database service. It also makes persistent writable storage a deployment requirement for keeping new poems, comments, and settings across restarts."
@@ -769,12 +768,6 @@ window.PORTFOLIO_PROJECTS = [
       "Python",
       "OCR",
       "Markdown"
-    ],
-    "archFlow": [
-      "Ordered source files",
-      "Format extraction or OCR",
-      "Editable Markdown",
-      "Merge or individual export"
     ],
     "gallery": [
       {
@@ -823,14 +816,6 @@ window.PORTFOLIO_PROJECTS = [
       "XGBoost",
       "Streamlit"
     ],
-    "archFlow": [
-      "Cleaned transactions",
-      "Shared features",
-      "Training folds",
-      "Threshold selection",
-      "Held-out evaluation",
-      "Batch and interactive scoring"
-    ],
     "gallery": [
       {
         "src": "assets/projects/fraud-detection/preview.webp",
@@ -877,13 +862,6 @@ window.PORTFOLIO_PROJECTS = [
       "Streamlit",
       "FastAPI"
     ],
-    "archFlow": [
-      "Listing data",
-      "Cleaning and property features",
-      "Log-price regression",
-      "Rupiah estimates",
-      "Model evaluation and serving"
-    ],
     "gallery": [
       {
         "src": "assets/projects/house-price-prediction/preview.webp",
@@ -929,14 +907,6 @@ window.PORTFOLIO_PROJECTS = [
       "Python",
       "Optuna",
       "Streamlit"
-    ],
-    "archFlow": [
-      "Customer records",
-      "Shared preprocessing",
-      "Baseline comparison",
-      "Optuna and thresholds",
-      "Held-out evaluation",
-      "Streamlit scoring"
     ],
     "gallery": [
       {
@@ -985,14 +955,6 @@ window.PORTFOLIO_PROJECTS = [
       "Playwright",
       "Google Sheets"
     ],
-    "archFlow": [
-      "CV skill profile",
-      "Portal search",
-      "Listing enrichment",
-      "Deduplicated shortlist",
-      "Applicant review",
-      "Assisted application"
-    ],
     "challenges": [
       "A URL identifies a posting on one portal, but an applicant needs to recognise the same vacancy across portals. Matching on normalised employer and title reduces repeat reviews, while the skill breakdown explains why a vacancy earned its score.",
       "An automated search can find suitable roles without knowing whether the applicant wants to pursue them. Keeping approval, application stage, and final submission under applicant control separates a recommendation from a decision to apply."
@@ -1027,13 +989,6 @@ window.PORTFOLIO_PROJECTS = [
       "Python",
       "Telegram",
       "MCP"
-    ],
-    "archFlow": [
-      "Subscriber interface",
-      "Shared account client",
-      "Quota and offer details",
-      "Eligibility and recommendation",
-      "Payment status"
     ],
     "gallery": [
       {
