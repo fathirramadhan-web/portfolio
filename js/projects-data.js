@@ -12,7 +12,7 @@ window.PORTFOLIO_PROJECTS = [
     "title": "OneForAll — Browser Toolkit",
     "shortTitle": "OneForAll",
     "role": "Frontend Developer",
-    "category": "tools",
+    "category": "web",
     "tags": [
       "React",
       "TypeScript",
