@@ -7,6 +7,21 @@
 window.PORTFOLIO_PROJECTS = [
   {
     "slug": "oneforall",
+    "galleryMedia": "desktop",
+    "gallery": [
+      {
+        "src": "assets/projects/oneforall/home.png",
+        "caption": "Home — drop a file or paste text to find compatible tools."
+      },
+      {
+        "src": "assets/projects/oneforall/catalog.png",
+        "caption": "All Tools — search the catalogue and filter tools by category."
+      },
+      {
+        "src": "assets/projects/oneforall/qr-code.png",
+        "caption": "QR Code Generator — preview a code and download it as SVG or PNG."
+      }
+    ],
     "cover": "assets/projects/oneforall/banner.webp",
     "showCover": true,
     "title": "OneForAll — Browser Toolkit",
